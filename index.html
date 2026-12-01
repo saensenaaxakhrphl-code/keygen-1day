@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRNL Key Generator - ระบบสร้างคีย์ 1 วัน</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'pop': 'pop 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                    },
+                    keyframes: {
+                        pop: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0.7' },
+                            '50%': { transform: 'scale(1.02)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white relative overflow-x-hidden">
+
+    <!-- Background Ambient Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto px-4 py-8 sm:py-12 flex-grow">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-medium mb-3">
+                <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
+                <span>KRNL ACCESS SYSTEM</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight bg-gradient-to-r from-white via-indigo-100 to-indigo-400 bg-clip-text text-transparent">
+                ระบบสร้างคีย์เข้าใช้งาน
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base mt-2">
+                กดปุ่มด้านล่างเพื่อสุ่มสร้างคีย์รูปแบบ <span class="font-mono text-indigo-300 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">KRNL-XXXX-XXXX</span> ได้ไม่จำกัด
+            </p>
+        </header>
+
+        <!-- Generator Card -->
+        <section class="bg-slate-900/80 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-5 sm:p-8 shadow-2xl shadow-black/50 mb-8">
+            
+            <!-- Duration Selector (Locked to 1 Day) -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between mb-2">
+                    <label class="text-sm font-medium text-slate-300 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        ระยะเวลาการใช้งาน
+                    </label>
+                    <span class="text-xs text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md">
+                        เปิดให้เลือกเฉพาะแพ็กเกจ 1 วัน
+                    </span>
+                </div>
+
+                <!-- Single Selected Option Card -->
+                <div class="relative flex items-center justify-between p-4 rounded-xl bg-indigo-600/15 border-2 border-indigo-500 cursor-not-allowed select-none">
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-indigo-500 flex items-center justify-center text-white">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white text-base">1 วัน (24 ชั่วโมง)</div>
+                            <div class="text-xs text-indigo-300">คีย์มาตรฐาน ใช้งานได้ทันทีหลังสร้าง</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-950/60 px-3 py-1.5 rounded-lg border border-indigo-500/30 text-indigo-300 text-xs font-medium">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        <span>ค่าเริ่มต้น</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Display Box -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-slate-300 mb-2">รหัสคีย์ของคุณ (License Key)</label>
+                <div id="key-box-container" class="relative group flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-slate-950 border border-slate-800 rounded-xl p-3 sm:p-4 transition-all duration-200 hover:border-indigo-500/50">
+                    
+                    <!-- Key Text Output -->
+                    <div class="flex-grow flex items-center justify-center sm:justify-start px-2 py-2 sm:py-0 overflow-x-auto">
+                        <span id="generated-key" class="font-mono text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wider text-indigo-400 select-all">
+                            KRNL-XXXX-XXXX
+                        </span>
+                    </div>
+
+                    <!-- Copy Button -->
+                    <button id="copy-btn" type="button" onclick="copyCurrentKey()" class="flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-medium text-sm transition-all border border-slate-700 shrink-0">
+                        <svg id="copy-icon" class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        <span id="copy-btn-text">คัดลอกคีย์</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Key Metadata Details -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3">
+                    <div class="text-xs text-slate-400 mb-1">สถานะคีย์</div>
+                    <div class="flex items-center gap-1.5 text-sm font-medium text-emerald-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>พร้อมใช้งาน / 1 วัน</span>
+                    </div>
+                </div>
+                <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3">
+                    <div class="text-xs text-slate-400 mb-1">เวลาที่สร้าง</div>
+                    <div id="created-time" class="text-sm font-medium text-slate-200">-</div>
+                </div>
+                <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3">
+                    <div class="text-xs text-slate-400 mb-1">หมดอายุ (+24 ชม.)</div>
+                    <div id="expire-time" class="text-sm font-medium text-indigo-300">-</div>
+                </div>
+            </div>
+
+            <!-- Main Generate Action Button -->
+            <button id="generate-btn" type="button" onclick="handleGenerateKey()" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 active:scale-[0.98] text-white font-semibold text-base sm:text-lg shadow-lg shadow-indigo-600/25 transition-all duration-150 flex items-center justify-center gap-2.5 cursor-pointer">
+                <svg id="generate-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span>สร้างคีย์ใหม่ (Generate Key)</span>
+            </button>
+
+        </section>
+
+        <!-- History Section -->
+        <section class="bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-base sm:text-lg font-semibold text-slate-200">ประวัติการสร้างคีย์</h2>
+                    <span id="history-count" class="px-2 py-0.5 text-xs font-medium bg-slate-800 text-slate-300 rounded-full border border-slate-700">
+                        0
+                    </span>
+                </div>
+                <button id="clear-history-btn" type="button" onclick="clearHistory()" class="hidden text-xs text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 px-2.5 py-1.5 rounded-lg transition-colors flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    <span>ล้างประวัติ</span>
+                </button>
+            </div>
+
+            <!-- History List Container -->
+            <div id="history-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                <!-- Empty State -->
+                <div id="empty-history" class="text-center py-8 text-slate-500 text-sm">
+                    ยังไม่มีประวัติการสร้างคีย์ในเซสชันนี้
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-6 text-xs text-slate-500 border-t border-slate-900">
+        KRNL Key Generator &bull; รูปแบบคีย์มาตรฐาน 1 วัน (24 ชั่วโมง)
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // เก็บประวัติคีย์ที่สร้างในเซสชันปัจจุบัน
+        let keyHistory = [];
+        let currentKey = '';
+        let rotationDeg = 0;
+
+        /**
+         * สร้างชุดตัวอักษรสุ่มความยาวที่กำหนด (A-Z, 0-9)
+         * @param {number} length ความยาวที่ต้องการ
+         * @returns {string} ชุดตัวอักษรสุ่ม
+         */
+        function generateRandomSegment(length) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            // ใช้ crypto.getRandomValues เพื่อความสุ่มที่แม่นยำและปลอดภัย
+            const randomValues = new Uint32Array(length);
+            window.crypto.getRandomValues(randomValues);
+            for (let i = 0; i < length; i++) {
+                result += chars[randomValues[i] % chars.length];
+            }
+            return result;
+        }
+
+        /**
+         * สร้างคีย์รูปแบบ KRNL-XXXX-XXXX
+         * @returns {string} คีย์ที่สร้างเสร็จ
+         */
+        function createKrnlKey() {
+            const part1 = generateRandomSegment(4);
+            const part2 = generateRandomSegment(4);
+            return `KRNL-${part1}-${part2}`;
+        }
+
+        /**
+         * จัดรูปแบบวันที่และเวลาเป็นภาษาไทยที่อ่านง่าย
+         * @param {Date} dateObj ออบเจกต์วันที่
+         * @returns {string} ข้อความวันที่และเวลา
+         */
+        function formatThaiDateTime(dateObj) {
+            return dateObj.toLocaleString('th-TH', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        /**
+         * จัดรูปแบบเวลาสั้นๆ สำหรับแสดงในรายการประวัติ
+         * @param {Date} dateObj ออบเจกต์วันที่
+         * @returns {string} เวลา HH:MM:SS
+         */
+        function formatShortTime(dateObj) {
+            return dateObj.toLocaleTimeString('th-TH', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        /**
+         * ฟังก์ชันหลักเมื่อผู้ใช้กดปุ่มสร้างคีย์ใหม่
+         */
+        function handleGenerateKey() {
+            try {
+                const now = new Date();
+                // บวกเพิ่ม 24 ชั่วโมง (1 วัน)
+                const expires = new Date(now.getTime() + (24 * 60 * 60 * 1000));
+                const newKey = createKrnlKey();
+                currentKey = newKey;
+
+                // อัปเดต UI แสดงผลคีย์หลักพร้อมแอนิเมชัน
+                const keyEl = document.getElementById('generated-key');
+                const containerEl = document.getElementById('key-box-container');
+                
+                keyEl.textContent = newKey;
+                keyEl.classList.remove('text-indigo-400');
+                keyEl.classList.add('text-white');
+
+                // รีสตาร์ทแอนิเมชัน Pop
+                containerEl.classList.remove('animate-pop');
+                void containerEl.offsetWidth; // trigger reflow
+                containerEl.classList.add('animate-pop');
+
+                // หมุนไอคอนบนปุ่มสร้างคีย์
+                rotationDeg += 180;
+                const genIcon = document.getElementById('generate-icon');
+                genIcon.style.transform = `rotate(${rotationDeg}deg)`;
+
+                // อัปเดตรายละเอียดเวลาสร้างและเวลาหมดอายุ
+                document.getElementById('created-time').textContent = formatThaiDateTime(now);
+                document.getElementById('expire-time').textContent = formatThaiDateTime(expires);
+
+                // รีเซ็ตสถานะปุ่มคัดลอก
+                resetCopyButton();
+
+                // เพิ่มลงในประวัติ (ไว้บนสุด)
+                keyHistory.unshift({
+                    key: newKey,
+                    createdAt: now,
+                    expiresAt: expires,
+                    duration: '1 วัน'
+                });
+
+                renderHistory();
+            } catch (error) {
+                console.error('เกิดข้อผิดพลาดในการสร้างคีย์:', error);
+                showToast('เกิดข้อผิดพลาดในการสร้างคีย์ กรุณาลองใหม่', 'error');
+            }
+        }
+
+        /**
+         * คัดลอกข้อความลงคลิปบอร์ด (รองรับการทำงานใน iframe)
+         * @param {string} text ข้อความที่ต้องการคัดลอก
+         * @returns {boolean} สถานะความสำเร็จ
+         */
+        function copyToClipboardFallback(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            textArea.style.top = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            let successful = false;
+            try {
+                successful = document.execCommand('copy');
+            } catch (err) {
+                console.error('คัดลอกไม่สำเร็จ:', err);
+            }
+            document.body.removeChild(textArea);
+            return successful;
+        }
+
+        /**
+         * คัดลอกคีย์ปัจจุบันที่แสดงอยู่ด้านบน
+         */
+        function copyCurrentKey() {
+            if (!currentKey) return;
+
+            const success = copyToClipboardFallback(currentKey);
+            if (success) {
+                const copyBtn = document.getElementById('copy-btn');
+                const copyBtnText = document.getElementById('copy-btn-text');
+                const copyIcon = document.getElementById('copy-icon');
+
+                copyBtn.classList.remove('bg-slate-800', 'hover:bg-slate-700', 'border-slate-700');
+                copyBtn.classList.add('bg-emerald-600/20', 'border-emerald-500/50', 'text-emerald-300');
+                copyBtnText.textContent = 'คัดลอกแล้ว!';
+                copyIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>`;
+                copyIcon.classList.remove('text-indigo-400');
+                copyIcon.classList.add('text-emerald-400');
+
+                showToast(`คัดลอกคีย์ ${currentKey} เรียบร้อยแล้ว`);
+
+                setTimeout(() => {
+                    resetCopyButton();
+                }, 2000);
+            }
+        }
+
+        /**
+         * คัดลอกคีย์จากรายการประวัติ
+         * @param {string} keyText รหัสคีย์
+         */
+        function copyHistoryKey(keyText) {
+            const success = copyToClipboardFallback(keyText);
+            if (success) {
+                showToast(`คัดลอกคีย์ ${keyText} เรียบร้อยแล้ว`);
+            }
+        }
+
+        /**
+         * คืนค่าปุ่มคัดลอกหลักกลับสู่สถานะปกติ
+         */
+        function resetCopyButton() {
+            const copyBtn = document.getElementById('copy-btn');
+            const copyBtnText = document.getElementById('copy-btn-text');
+            const copyIcon = document.getElementById('copy-icon');
+
+            copyBtn.classList.add('bg-slate-800', 'hover:bg-slate-700', 'border-slate-700');
+            copyBtn.classList.remove('bg-emerald-600/20', 'border-emerald-500/50', 'text-emerald-300');
+            copyBtnText.textContent = 'คัดลอกคีย์';
+            copyIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>`;
+            copyIcon.classList.add('text-indigo-400');
+            copyIcon.classList.remove('text-emerald-400');
+        }
+
+        /**
+         * แสดงรายการประวัติการสร้างคีย์ทั้งหมดในเซสชัน
+         */
+        function renderHistory() {
+            const listContainer = document.getElementById('history-list');
+            const countBadge = document.getElementById('history-count');
+            const clearBtn = document.getElementById('clear-history-btn');
+
+            countBadge.textContent = keyHistory.length;
+
+            if (keyHistory.length === 0) {
+                clearBtn.classList.add('hidden');
+                listContainer.innerHTML = `
+                    <div id="empty-history" class="text-center py-8 text-slate-500 text-sm">
+                        ยังไม่มีประวัติการสร้างคีย์ในเซสชันนี้
+                    </div>
+                `;
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            listContainer.innerHTML = keyHistory.map((item, index) => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-slate-700 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-mono text-slate-500">#${keyHistory.length - index}</span>
+                            <span class="font-mono font-bold text-sm sm:text-base text-slate-200 truncate select-all">${item.key}</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <span class="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">${item.duration}</span>
+                            <span>สร้างเมื่อ ${formatShortTime(item.createdAt)}</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="copyHistoryKey('${item.key}')" title="คัดลอกคีย์นี้" class="shrink-0 p-2 rounded-lg bg-slate-800/80 hover:bg-indigo-600 text-slate-300 hover:text-white transition-colors active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * ล้างประวัติการสร้างคีย์ทั้งหมด
+         */
+        function clearHistory() {
+            keyHistory = [];
+            renderHistory();
+            showToast('ล้างประวัติการสร้างคีย์แล้ว');
+        }
+
+        /**
+         * แสดงการแจ้งเตือนมุมขวาบน (Toast Notification)
+         * @param {string} message ข้อความแจ้งเตือน
+         * @param {string} type ประเภท ('success' | 'error')
+         */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const isError = type === 'error';
+            const borderColor = isError ? 'border-rose-500/50' : 'border-emerald-500/50';
+            const iconColor = isError ? 'text-rose-400' : 'text-emerald-400';
+            const iconSvg = isError 
+                ? `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>`
+                : `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>`;
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/95 backdrop-blur-md border ${borderColor} text-slate-100 text-sm shadow-xl transition-all duration-300 transform translate-y-0 opacity-100`;
+            toast.innerHTML = `
+                <svg class="w-5 h-5 ${iconColor} shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    ${iconSvg}
+                </svg>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // ลบ Toast อัตโนมัติหลัง 2.5 วินาที
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 2500);
+        }
+
+        // สร้างคีย์ชุดแรกอัตโนมัติเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', () => {
+            handleGenerateKey();
+        });
+    </script>
+</body>
+</html>
